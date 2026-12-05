@@ -25,8 +25,9 @@ resource "aws_eks_addon" "kube_proxy" {
 }
 
 resource "aws_eks_addon" "coredns" {
-  cluster_name = aws_eks_cluster.eks_cluster.name
-  addon_name   = "coredns"
+  cluster_name  = aws_eks_cluster.eks_cluster.name
+  addon_name    = "coredns"
+  addon_version = "v1.13.2-eksbuild.75"
 
   configuration_values = jsonencode({
     nodeSelector = {
