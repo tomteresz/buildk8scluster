@@ -119,8 +119,9 @@ resource "aws_eks_addon" "metrics_server" {
 }
 
 resource "aws_eks_addon" "eks_node_monitoring_agent" {
-  cluster_name = aws_eks_cluster.eks_cluster.name
-  addon_name   = "eks-node-monitoring-agent"
+  cluster_name  = aws_eks_cluster.eks_cluster.name
+  addon_name    = "eks-node-monitoring-agent"
+  addon_version = "v1.7.7-eksbuild.1"
 
   configuration_values = jsonencode({
     dcgmAgent = {
