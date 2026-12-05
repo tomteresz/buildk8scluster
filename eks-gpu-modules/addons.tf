@@ -149,6 +149,7 @@ resource "aws_eks_addon" "eks_node_monitoring_agent" {
 resource "aws_eks_addon" "external_dns" {
   cluster_name             = aws_eks_cluster.eks_cluster.name
   addon_name               = "external-dns"
+  addon_version            = "v0.24.0-eksbuild.2"
   service_account_role_arn = aws_iam_role.ext_dns.arn
 
   resolve_conflicts_on_create = "OVERWRITE"
@@ -184,6 +185,7 @@ resource "aws_eks_addon" "external_dns" {
 resource "aws_eks_addon" "ebs_csi" {
   cluster_name             = aws_eks_cluster.eks_cluster.name
   addon_name               = "aws-ebs-csi-driver"
+  addon_version = "v1.69.0-eksbuild.1"
   service_account_role_arn = aws_iam_role.ebs_csi.arn
 
   configuration_values = jsonencode({
